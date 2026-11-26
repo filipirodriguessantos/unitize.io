@@ -308,3 +308,25 @@ body{overflow-x:clip}
 /* BEGIN HEADER_NEON_TRIAL — approved static light on lower header edge. */
 .header::after{content:'';position:absolute;inset-inline:0;bottom:-1px;height:1px;background:#35d8ffb3;box-shadow:0 0 8px #35d8ff66,0 3px 14px #35d8ff33;pointer-events:none}
 /* END HEADER_NEON_TRIAL */
+
+/* Keep translated content within the viewport, including narrow RTL layouts. */
+.reality-strip:has(.fa-shield-halved){grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){
+  .hero,.waitlist,.how-it-works,.architecture-intro,.reality-strip{grid-template-columns:minmax(0,1fr)}
+  .hero>*,.waitlist>*,.how-it-works>*,.architecture-flow>*,.reality-strip>*,.solution-list article>*{min-inline-size:0}
+  .section-shell,.footer{overflow-wrap:anywhere}
+}
+@media(max-width:700px){
+  .section-shell{padding-inline:clamp(14px,5vw,22px)}
+  #navbar{gap:8px;padding-inline:clamp(10px,4vw,16px)}
+  #navbar .brand{width:clamp(105px,37vw,155px);min-inline-size:0;flex:0 1 auto}
+  #navbar .nav-actions,#navbar .language-picker,#navbar .lang-button{min-inline-size:0}
+  #navbar .lang-current{max-inline-size:clamp(54px,23vw,115px)}
+  .hero h1{font-size:clamp(36px,10vw,52px)}
+  .mission-route{padding-inline:12px}
+  .mission-route>div{width:auto;flex:0 1 66px;min-inline-size:0;text-align:center}
+  .mission-route i{width:clamp(34px,12vw,51px);height:clamp(34px,12vw,51px)}
+  .run-log{margin-inline:12px}
+  .waitlist-station{display:grid;grid-template-columns:minmax(0,1fr)}
+  .ticket-paper,.capture-legal a{overflow-wrap:anywhere}
+}
