@@ -330,3 +330,4 @@ body{overflow-x:clip}
   .waitlist-station{display:grid;grid-template-columns:minmax(0,1fr)}
   .ticket-paper,.capture-legal a{overflow-wrap:anywhere}
 }
+.reality-strip[data-roadmap="maestro"]{grid-template-columns:minmax(0,1fr)}
