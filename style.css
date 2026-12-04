@@ -110,10 +110,10 @@ body>.header{position:sticky;z-index:30}body>.footer{position:relative;z-index:1
 
 
 /* Shared card feedback: mouse hover, touch press and keyboard focus keep the same cyan LED. */
-:is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card) {
+:is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card, .platform-feature) {
   transition: border-color .22s ease, box-shadow .22s ease;
 }
-:is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card):is(:hover, :active, :focus-within) {
+:is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card, .platform-feature):is(:hover, :active, :focus-within) {
   border-color: var(--blue);
   box-shadow: 0 0 0 1px rgba(53,216,255,.18),
               0 0 16px rgba(53,216,255,.20),
@@ -121,7 +121,7 @@ body>.header{position:sticky;z-index:30}body>.footer{position:relative;z-index:1
               0 12px 40px #0002;
 }
 @media (prefers-reduced-motion: reduce) {
-  :is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card) { transition: none; }
+  :is(.mission-window, .architecture-flow, .waitlist-form, .ticket-terminal, .card, .platform-feature) { transition: none; }
 }
 
 /* Otimização temporária somente enquanto cada entrada está animando. */
@@ -349,15 +349,6 @@ body{overflow-x:clip}
   border-radius: 15px;
   background: #0b1424dd;
 }
-.platform-feature::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(ellipse at top, var(--blue), transparent 70%);
-  opacity: 0;
-}
 .platform-feature > i {
   display: inline-grid;
   place-items: center;
@@ -371,14 +362,6 @@ body{overflow-x:clip}
 }
 .platform-feature h3 { color: var(--blue); font-size: 1.1rem; margin: 0 0 8px; }
 .platform-feature p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
-@media (hover: hover) and (pointer: fine) {
-  .platform-feature:hover { border-color: var(--blue); }
-  .platform-feature:hover::before { opacity: .12; }
-}
 @media (max-width: 860px) {
   .platform-features { grid-template-columns: minmax(0, 1fr); }
-}
-@media (prefers-reduced-motion: no-preference) {
-  .platform-feature { transition: border-color .25s ease; }
-  .platform-feature::before { transition: opacity .25s ease; }
 }
