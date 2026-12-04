@@ -335,7 +335,7 @@ body{overflow-x:clip}
 /* Platform capabilities */
 .platform-features {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 14px;
   margin-block: 20px;
 }
@@ -360,8 +360,11 @@ body{overflow-x:clip}
   color: var(--blue);
   background: #0a112080;
 }
-.platform-feature h3 { color: var(--blue); font-size: 1.1rem; margin: 0 0 8px; }
+.platform-feature h3 { color: #fff; font-size: 1.1rem; margin: 0 0 8px; }
 .platform-feature p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
-@media (max-width: 860px) {
+@media (max-width: 1050px) {
+  .platform-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
   .platform-features { grid-template-columns: minmax(0, 1fr); }
 }
