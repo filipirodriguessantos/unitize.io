@@ -357,7 +357,7 @@ window.UnitizeCaptureLocales=copy;
     '.hero-copy > .eyebrow','.hero-copy > h1','.hero-copy > .lead',
     '.hero-copy > .hero-actions','.hero-copy > .caption','.mission-window',
     '.section-heading','.architecture-flow > article',
-    '.steps > li','.solution-list > article','.waitlist-copy'
+    '.steps > li','.solution-list > article','.waitlist-copy','[data-card-entry]'
   ];
   const targets=[...new Set(document.querySelectorAll(selectors.join(',')))].filter(element=>!element.closest('.waitlist-station'));
   const active=new Map();
@@ -393,12 +393,16 @@ window.UnitizeCaptureLocales=copy;
       const rtl=getComputedStyle(document.documentElement).direction==='rtl';
       // Start outside the reading edge: left in LTR, right in RTL.
       const distance=Math.max(80,rtl?document.documentElement.clientWidth-bounds.left+24:bounds.right+24);
-      const offset=rtl?distance:-distance;
+      const cardDirection=element.dataset.cardEntry||(element.matches('.architecture-flow > article')
+        ?(element.matches(':nth-child(even)')?'right':'left'):'');
+      const lift=cardDirection==='lift';
+      const cardDistance=mobile.matches?26:68;
+      const offset=cardDirection?(cardDirection==='right'?cardDistance:-cardDistance):(rtl?distance:-distance);
       try{
         const animation=element.animate([
-          {opacity:1,transform:`translateX(${offset}px) ${baseline}`.trim()},
+          {opacity:1,transform:`${lift?'translateY(18px)':`translateX(${offset}px)`} ${baseline}`.trim()},
           {opacity:1,transform:original}
-        ],{duration:2000,delay:delays.get(element)||0,easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+        ],{duration:cardDirection?860:2000,delay:lift?(delays.get(element)||0)/2:cardDirection?0:(delays.get(element)||0),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
         element.classList.remove('unitize-reveal-pending');
         element.classList.add('unitize-reveal-running');active.set(element,animation);
         const clear=()=>{element.classList.remove('unitize-reveal-running');active.delete(element);};
