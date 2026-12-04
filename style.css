@@ -347,7 +347,7 @@ body{overflow-x:clip}
   padding: clamp(18px, 2.4vw, 30px);
   border: 1px solid #2a455e;
   border-radius: 15px;
-  background: linear-gradient(140deg,#122138ee,#0a1120f5);
+  background: #0b1424dd;
 }
 .platform-feature::before {
   content: "";
@@ -356,7 +356,7 @@ body{overflow-x:clip}
   inset: 0;
   pointer-events: none;
   background: radial-gradient(ellipse at top, var(--blue), transparent 70%);
-  opacity: .06;
+  opacity: 0;
 }
 .platform-feature > i {
   display: inline-grid;
