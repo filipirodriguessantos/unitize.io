@@ -364,6 +364,29 @@ body{overflow-x:clip}
 .platform-feature h3 { color: #fff; font-size: 1.1rem; margin: 0 0 8px; }
 .platform-feature p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
 #neuralese { scroll-margin-top: 7rem; }
+#neuralese .notice-link {
+  display: inline-flex; align-items: center; gap: 7px; text-align: start;
+  padding: 9px 0; margin-block-start: 5px; border: 0; background: transparent;
+  font: 500 .875rem/1.35 Outfit, system-ui, sans-serif; color: var(--blue);
+  text-decoration: underline; text-underline-offset: 4px; cursor: pointer;
+}
+#neuralese :is(button,a):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+#neuralese-notice {
+  position: fixed; inset: 0; margin: auto; width: min(510px, 92vw); max-height: 86dvh;
+  overflow: auto; overscroll-behavior: contain; padding: clamp(20px, 4vw, 32px);
+  background: #0b1424; border: 1px solid #365776; border-radius: 18px;
+  box-shadow: 0 24px 80px #010612aa; color: var(--ink); text-align: start;
+}
+#neuralese-notice::backdrop { background: #020710c9; backdrop-filter: blur(4px); }
+#neuralese-notice header, #neuralese-notice footer { display: flex; align-items: center; gap: 12px; color: var(--blue); }
+#neuralese-notice header { justify-content: space-between; font-size: .9rem; font-weight: 600; }
+#neuralese-notice button { background: transparent; color: var(--ink); border: 1px solid #365776; border-radius: 10px; width: 38px; height: 38px; font: 24px/1 system-ui; }
+#neuralese-notice h4 { font-size: 1.45rem; line-height: 1.25; margin: 16px 0; }
+#neuralese-notice p { margin-bottom: 14px; font-size: 1rem; color: #c4d3e6; line-height: 1.55; }
+#neuralese-notice p:last-of-type { font-size: .9rem; color: var(--muted); }
+#neuralese-notice footer { flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 16px; font-size: .9rem; }
+#neuralese-notice a { text-decoration: underline; text-underline-offset: 4px; }
+#neuralese :is(button,a):hover { color: white; }
 @media (max-width: 1120px) {
   .platform-features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
   .platform-feature { grid-column: span 2; }
