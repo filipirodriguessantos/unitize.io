@@ -335,7 +335,7 @@ body{overflow-x:clip}
 /* Platform capabilities */
 .platform-features {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 14px;
   margin-block: 20px;
 }
@@ -344,7 +344,8 @@ body{overflow-x:clip}
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  padding: clamp(18px, 2.4vw, 30px);
+  padding: clamp(16px, 1.5vw, 22px);
+  overflow-wrap: anywhere;
   border: 1px solid #2a455e;
   border-radius: 15px;
   background: #0b1424dd;
@@ -362,8 +363,16 @@ body{overflow-x:clip}
 }
 .platform-feature h3 { color: #fff; font-size: 1.1rem; margin: 0 0 8px; }
 .platform-feature p { color: var(--muted); font-size: .9rem; line-height: 1.65; margin: 0; }
-@media (max-width: 1050px) {
+#neuralese { scroll-margin-top: 7rem; }
+@media (max-width: 1120px) {
+  .platform-features { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .platform-feature { grid-column: span 2; }
+  .platform-feature:nth-child(4) { grid-column: 2 / span 2; }
+}
+@media (max-width: 800px) {
   .platform-features { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .platform-feature, .platform-feature:nth-child(4) { grid-column: auto; }
+  .platform-feature:last-child { grid-column: 1 / -1; }
 }
 @media (max-width: 600px) {
   .platform-features { grid-template-columns: minmax(0, 1fr); }
