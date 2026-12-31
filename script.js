@@ -15,7 +15,7 @@ window.UnitizeCaptureLocales=copy;
   mobileButton.addEventListener('click',()=>{mobileMenu.hidden=!mobileMenu.hidden;mobileButton.setAttribute('aria-expanded',String(!mobileMenu.hidden));});
   mobileMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click',closeMenu));
   document.addEventListener('keydown',event=>{if(event.key==='Escape'&&!mobileMenu.hidden){closeMenu();mobileButton.focus();}});
-  window.matchMedia('(min-width:1151px)').addEventListener('change',event=>{if(event.matches)closeMenu();});
+  for(const width of [1151,1240])window.matchMedia(`(min-width:${width}px)`).addEventListener('change',event=>{if(event.matches)closeMenu();});
   const sections=[...document.querySelectorAll('main>section[id]')];
   if('IntersectionObserver' in window){
     const observer=new IntersectionObserver(entries=>{

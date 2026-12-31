@@ -422,3 +422,61 @@ body{overflow-x:clip}
 @media (max-width: 600px) {
   .platform-features { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Cenas explicativas criadas por motion-scenes.js. */
+.motion-scene{--scene-warn:#ffb86b;pointer-events:none;line-height:0}
+.motion-scene svg{display:block;width:100%;height:auto;overflow:visible;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.motion-scene svg *{transform-box:fill-box;transform-origin:center}
+[dir=rtl] .motion-scene svg{transform:scaleX(-1)}
+[dir=rtl] .motion-scene .glyph{transform:scaleX(-1)}
+.platform-feature.has-scene:not([data-feature="evolution"]){display:flex;flex-direction:column;align-items:stretch}
+.platform-feature.has-scene:not([data-feature="evolution"]) > :is(i,.notice-link){align-self:flex-start;flex:none}
+.platform-feature:not([data-feature="evolution"]) > .motion-scene{margin-block-start:auto;padding-block-start:18px;width:100%;max-width:300px;align-self:center}
+.platform-feature[data-feature="evolution"].has-scene{grid-template-rows:auto auto;align-content:center;row-gap:8px}
+.platform-feature[data-feature="evolution"].has-scene > :is(i,div:not(.motion-scene)){grid-row:1 / span 2}
+.platform-feature[data-feature="evolution"].has-scene > .motion-scene{grid-column:3;grid-row:1;align-self:end}
+.platform-feature[data-feature="evolution"].has-scene > ol{grid-column:3;grid-row:2;align-self:start}
+@media(max-width:1120px){
+  .platform-feature[data-feature="evolution"].has-scene > :is(i,div:not(.motion-scene)){grid-row:1}
+  .platform-feature[data-feature="evolution"].has-scene > .motion-scene{grid-column:1 / -1;grid-row:2;width:100%;max-width:640px;justify-self:center}
+  .platform-feature[data-feature="evolution"].has-scene > ol{grid-column:1 / -1;grid-row:3}
+}
+@media(max-width:600px){.platform-feature[data-feature="evolution"] > .motion-scene{margin-block-start:18px}}
+.steps.has-scene{position:relative}
+.motion-journey{position:absolute;inset-block-start:0;inset-inline-start:-19px;width:20px}
+@media(min-width:1000px){.motion-journey{inset-inline-start:-25px}}
+.motion-journey svg{width:20px}
+.motion-scene .s-line{stroke:#3a5675}
+.motion-scene .s-dash{stroke:#53718f;stroke-dasharray:3 4}
+.motion-scene .s-dash-head{stroke:#53718f}
+.motion-scene .s-node{fill:var(--panel);stroke:#53718f}
+.motion-scene .s-card{fill:#0a1120;stroke:#6d8bab}
+.motion-scene .s-card-win{fill:#12405a;stroke:var(--blue)}
+.motion-scene .s-ink{stroke:var(--muted);opacity:.75}
+.motion-scene .s-ink-hi{stroke:var(--blue)}
+.motion-scene .s-ok{stroke:var(--blue);stroke-width:1.8}
+.motion-scene .s-bad,.motion-scene .s-warn{stroke:var(--scene-warn);stroke-width:1.8}
+.motion-scene .s-alarm{stroke:var(--scene-warn);opacity:0}
+.motion-scene .s-undo{stroke:var(--scene-warn);stroke-width:2.5}
+.motion-scene .s-back{stroke:var(--blue)}
+.motion-scene .s-dot{fill:var(--blue)}
+.motion-scene .s-halo{stroke:var(--blue)}
+.motion-scene .s-digit{fill:var(--ink);font:600 11px Outfit,system-ui,sans-serif;text-anchor:middle}
+.motion-scene .s-slot{stroke:#3a5675}
+.motion-scene .s-bar{fill:#53718f}
+.motion-scene .s-bar-win{fill:var(--blue)}
+.motion-scene .s-block{fill:#0d2c41;stroke:var(--blue)}
+.motion-scene .s-pulse{stroke:#99f3ff;stroke-width:3;opacity:0}
+.motion-scene .s-sim{fill:#0a1120;stroke:var(--blue);stroke-dasharray:3 3}
+.motion-scene .s-gate{fill:var(--panel);stroke:var(--scene-warn);stroke-dasharray:3 3}
+.motion-scene .s-cell{fill:#22334d}
+.motion-scene .s-limit{stroke:var(--scene-warn);stroke-dasharray:3 3}
+.motion-scene .s-refused{stroke:var(--scene-warn);fill:var(--panel)}
+.motion-toggle{display:flex;align-items:center;gap:8px;margin-block:18px 0;margin-inline-start:auto;padding:7px 12px;border:1px solid #29415e;border-radius:8px;background:transparent;color:var(--muted);font:500 .8rem/1.3 Outfit,system-ui,sans-serif}
+.motion-toggle[hidden]{display:none}
+.motion-toggle:hover{color:var(--ink);border-color:var(--blue)}
+.how-it-works .motion-toggle{margin-inline-start:0}
+/* Menu em telas de 1151 a 1360 px: aperta os espaços e, nos idiomas de textos longos, troca antes para o menu compacto. */
+@media(min-width:1151px) and (max-width:1279px){#nav_list{gap:12px}#nav_list a{font-size:14px}#nav_list a i{margin-inline-end:6px}#navbar{padding-inline:24px}}
+@media(min-width:1240px) and (max-width:1360px){:is(:lang(pl),:lang(fr),:lang(ru)) #nav_list{gap:12px}:is(:lang(pl),:lang(fr),:lang(ru)) #nav_list a{font-size:14px}}
+@media(max-width:1239px){:is(:lang(pl),:lang(fr),:lang(ru),:lang(ja)) #nav_list{display:none}:is(:lang(pl),:lang(fr),:lang(ru),:lang(ja)) #mobile_btn{display:block}}
