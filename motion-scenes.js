@@ -3,8 +3,7 @@
   const NS='http://www.w3.org/2000/svg';
   const reduced=window.matchMedia('(prefers-reduced-motion:reduce)');
   if(!('IntersectionObserver' in window)||typeof Element.prototype.animate!=='function')return;
-  const scenes=new Set(),buttons=[];
-  let userPaused=false;
+  const scenes=new Set();
 
   function el(parent,tag,attrs){
     const node=document.createElementNS(NS,tag);
@@ -37,17 +36,18 @@
 
   function sync(scene){
     if(reduced.matches){scene.animations.forEach(a=>a.cancel());scene.animations=[];return;}
-    const run=scene.visible&&!userPaused&&!document.hidden&&!scene.entering&&!scene.waiting;
+    const run=scene.visible&&!document.hidden&&!scene.entering&&!scene.waiting;
     if(!scene.animations.length){
       if(!run&&!scene.entering&&!scene.waiting)return;
       scene.animations=scene.tracks.map(([node,frames])=>node.animate(frames,{duration:scene.seconds*1000,iterations:Infinity,easing:'linear'}));
     }
+    if(run)scene.started=true;
     scene.animations.forEach(a=>run?a.play():a.pause());
     /* Durante a entrada, o percurso espera no começo. */
     if(scene.entering||scene.waiting)scene.animations.forEach(a=>{a.currentTime=0;});
     scene.host.dataset.running=String(run);
   }
-  const syncAll=()=>{scenes.forEach(sync);paintButtons();};
+  const syncAll=()=>{scenes.forEach(sync);};
 
   const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
     for(const scene of scenes)if(scene.host===entry.target){scene.visible=entry.isIntersecting;sync(scene);}
@@ -281,44 +281,13 @@
     matchPending();
   }
 
-  const labels={
-    'pt-BR':['Pausar animações','Retomar animações'],en:['Pause animations','Resume animations'],
-    'zh-CN':['暂停动画','继续播放动画'],ja:['アニメーションを一時停止','アニメーションを再開'],
-    de:['Animationen anhalten','Animationen fortsetzen'],it:['Metti in pausa le animazioni','Riprendi le animazioni'],
-    es:['Pausar animaciones','Reanudar animaciones'],fr:['Mettre les animations en pause','Reprendre les animations'],
-    nl:['Animaties pauzeren','Animaties hervatten'],ar:['إيقاف الحركة مؤقتًا','استئناف الحركة'],
-    he:['השהיית ההנפשות','חידוש ההנפשות'],ru:['Приостановить анимацию','Возобновить анимацию'],
-    tr:['Animasyonları duraklat','Animasyonları sürdür'],ko:['애니메이션 일시 정지','애니메이션 다시 재생'],
-    pl:['Wstrzymaj animacje','Wznów animacje']
-  };
-  function paintButtons(){
-    const text=(labels[document.documentElement.lang]||labels.en)[userPaused?1:0];
-    for(const button of buttons){
-      button.hidden=reduced.matches;
-      button.firstChild.className=`fa-solid ${userPaused?'fa-play':'fa-pause'}`;
-      button.lastChild.textContent=text;
-    }
-  }
-  function addButton(insert){
-    const button=document.createElement('button');
-    button.type='button';button.className='motion-toggle';
-    const icon=document.createElement('i');icon.setAttribute('aria-hidden','true');
-    button.append(icon,document.createElement('span'));
-    button.addEventListener('click',()=>{userPaused=!userPaused;syncAll();});
-    buttons.push(button);insert(button);
-  }
-  const grid=document.querySelector('.platform-features');
-  if(grid)addButton(button=>grid.before(button));
-  const heading=document.querySelector('.how-it-works .section-heading');
-  if(heading&&list)addButton(button=>heading.append(button));
-
   /* Enquanto o texto de uma etapa ainda não entrou, a bolinha dela também não aparece. */
   function matchPending(){
     if(!journey)return;
     const waiting=[...list.querySelectorAll(':scope > li')].map(item=>item.classList.contains('unitize-reveal-pending'));
     journey.stops.forEach((stop,i)=>{stop.style.visibility=waiting[i]?'hidden':'';});
     journey.back.style.visibility=waiting.every(Boolean)?'hidden':'';
-    journey.waiting=waiting.some(Boolean);sync(journey);
+    journey.waiting=waiting.every(Boolean);sync(journey);
   }
   /* A linha vem da borda com o texto de cada etapa e só então começa a andar. No árabe e no hebraico, o desenho já é espelhado. */
   function enterWith(event){
@@ -327,7 +296,10 @@
     const {animation,distance,timing}=event.detail;
     const parts=[S.stops[index].animate([{transform:`translateX(${-distance}px)`},{transform:'translateX(0)'}],timing)];
     if(!S.entering&&!S.entered)parts.push(S.back.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:2660,fill:'backwards'}));
-    S.entering=(S.entering||0)+1;S.entered=true;sync(S);
+    S.entered=true;
+    /* Etapa que só aparece ao rolar entra sozinha, sem recomeçar o percurso. */
+    if(S.started){animation.addEventListener('cancel',()=>parts.forEach(part=>part.cancel()));return;}
+    S.entering=(S.entering||0)+1;sync(S);
     let ended=false;
     const end=()=>{if(ended)return;ended=true;S.entering--;if(scenes.has(S))sync(S);};
     animation.addEventListener('finish',end);
@@ -340,8 +312,6 @@
     new MutationObserver(matchPending).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
     if('ResizeObserver' in window)new ResizeObserver(buildJourney).observe(list);
   }
-  paintButtons();
-  new MutationObserver(paintButtons).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   document.addEventListener('visibilitychange',syncAll);
   reduced.addEventListener?.('change',syncAll);
 })();

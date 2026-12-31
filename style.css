@@ -472,10 +472,6 @@ body{overflow-x:clip}
 .motion-scene .s-cell{fill:#22334d}
 .motion-scene .s-limit{stroke:var(--scene-warn);stroke-dasharray:3 3}
 .motion-scene .s-refused{stroke:var(--scene-warn);fill:var(--panel)}
-.motion-toggle{display:flex;align-items:center;gap:8px;margin-block:18px 0;margin-inline-start:auto;padding:7px 12px;border:1px solid #29415e;border-radius:8px;background:transparent;color:var(--muted);font:500 .8rem/1.3 Outfit,system-ui,sans-serif}
-.motion-toggle[hidden]{display:none}
-.motion-toggle:hover{color:var(--ink);border-color:var(--blue)}
-.how-it-works .motion-toggle{margin-inline-start:0}
 /* Menu em telas de 1151 a 1360 px: aperta os espaços e, nos idiomas de textos longos, troca antes para o menu compacto. */
 @media(min-width:1151px) and (max-width:1279px){#nav_list{gap:12px}#nav_list a{font-size:14px}#nav_list a i{margin-inline-end:6px}#navbar{padding-inline:24px}}
 @media(min-width:1240px) and (max-width:1360px){:is(:lang(pl),:lang(fr),:lang(ru)) #nav_list{gap:12px}:is(:lang(pl),:lang(fr),:lang(ru)) #nav_list a{font-size:14px}}
