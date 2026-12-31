@@ -37,12 +37,14 @@
 
   function sync(scene){
     if(reduced.matches){scene.animations.forEach(a=>a.cancel());scene.animations=[];return;}
-    const run=scene.visible&&!userPaused&&!document.hidden;
+    const run=scene.visible&&!userPaused&&!document.hidden&&!scene.entering&&!scene.waiting;
     if(!scene.animations.length){
-      if(!run)return;
+      if(!run&&!scene.entering&&!scene.waiting)return;
       scene.animations=scene.tracks.map(([node,frames])=>node.animate(frames,{duration:scene.seconds*1000,iterations:Infinity,easing:'linear'}));
     }
     scene.animations.forEach(a=>run?a.play():a.pause());
+    /* Durante a entrada, o percurso espera no começo. */
+    if(scene.entering||scene.waiting)scene.animations.forEach(a=>{a.currentTime=0;});
     scene.host.dataset.running=String(run);
   }
   const syncAll=()=>{scenes.forEach(sync);paintButtons();};
@@ -261,13 +263,13 @@
     const S=journey=create('journey',20,height,ys.length+2),s=S.svg;
     S.signature=signature;S.visible=visible;
     const top=ys[0],bottom=ys[ys.length-1];
-    path(s,`M13 ${top}V${bottom}`,'s-line');
     const back=`M13 ${bottom}C-1 ${bottom} 2 ${bottom-30} 2 ${bottom-50}V${top+50}C2 ${top+30} -1 ${top} 13 ${top}`;
-    path(s,back,'s-dash');
+    S.back=path(s,back,'s-dash');
     const comet=path(s,back,'s-undo s-back',{pathLength:100,'stroke-dasharray':'10 200',opacity:0});
     const walk=[],n=ys.length;
+    /* Cada etapa leva a própria bolinha e o trecho que a liga à anterior. */
+    S.stops=ys.map((y,i)=>{const stop=g(s);if(i)path(stop,`M13 ${ys[i-1]+5}V${y-5}`,'s-line');circle(stop,13,y,5,'s-node');return stop;});
     ys.forEach((y,i)=>{
-      circle(s,13,y,5,'s-node');
       const halo=circle(s,13,y,7,'s-halo');halo.setAttribute('opacity',0);show(S,halo,i+.4,i+1);
       walk.push([i+.35,{transform:off(0,y-top),opacity:1}],[i+.9,{transform:off(0,y-top),opacity:1}]);
     });
@@ -276,7 +278,7 @@
     animate(S,circle(s,13,top,4,'s-dot'),walk);
     animate(S,comet,[[n,{opacity:0,strokeDashoffset:0}],[n+.15,{opacity:1,strokeDashoffset:0}],[n+1.7,{opacity:1,strokeDashoffset:-90}],[n+1.95,{opacity:0,strokeDashoffset:-90}]]);
     list.classList.add('has-scene');list.appendChild(S.host);
-    sync(S);
+    matchPending();
   }
 
   const labels={
@@ -310,8 +312,32 @@
   const heading=document.querySelector('.how-it-works .section-heading');
   if(heading&&list)addButton(button=>heading.append(button));
 
+  /* Enquanto o texto de uma etapa ainda não entrou, a bolinha dela também não aparece. */
+  function matchPending(){
+    if(!journey)return;
+    const waiting=[...list.querySelectorAll(':scope > li')].map(item=>item.classList.contains('unitize-reveal-pending'));
+    journey.stops.forEach((stop,i)=>{stop.style.visibility=waiting[i]?'hidden':'';});
+    journey.back.style.visibility=waiting.every(Boolean)?'hidden':'';
+    journey.waiting=waiting.some(Boolean);sync(journey);
+  }
+  /* A linha vem da borda com o texto de cada etapa e só então começa a andar. No árabe e no hebraico, o desenho já é espelhado. */
+  function enterWith(event){
+    const S=journey,index=S?[...list.querySelectorAll(':scope > li')].indexOf(event.target):-1;
+    if(index<0||!S.stops[index]||reduced.matches)return;
+    const {animation,distance,timing}=event.detail;
+    const parts=[S.stops[index].animate([{transform:`translateX(${-distance}px)`},{transform:'translateX(0)'}],timing)];
+    if(!S.entering&&!S.entered)parts.push(S.back.animate([{opacity:0},{opacity:0,offset:.7},{opacity:1}],{duration:2660,fill:'backwards'}));
+    S.entering=(S.entering||0)+1;S.entered=true;sync(S);
+    let ended=false;
+    const end=()=>{if(ended)return;ended=true;S.entering--;if(scenes.has(S))sync(S);};
+    animation.addEventListener('finish',end);
+    animation.addEventListener('cancel',()=>{parts.forEach(part=>part.cancel());end();});
+  }
+
   if(list){
+    list.addEventListener('unitize:reveal',enterWith);
     buildJourney();
+    new MutationObserver(matchPending).observe(list,{subtree:true,attributes:true,attributeFilter:['class']});
     if('ResizeObserver' in window)new ResizeObserver(buildJourney).observe(list);
   }
   paintButtons();

@@ -399,11 +399,14 @@ window.UnitizeCaptureLocales=copy;
       const cardDistance=mobile.matches?26:68;
       const offset=cardDirection?(cardDirection==='right'?cardDistance:-cardDistance):(rtl?distance:-distance);
       try{
+        const timing={duration:cardDirection?860:2000,delay:lift?(delays.get(element)||0)/2:cardDirection?0:(delays.get(element)||0),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'};
         const animation=element.animate([
           {opacity:1,transform:`${lift?'translateY(18px)':`translateX(${offset}px)`} ${baseline}`.trim()},
           {opacity:1,transform:original}
-        ],{duration:cardDirection?860:2000,delay:lift?(delays.get(element)||0)/2:cardDirection?0:(delays.get(element)||0),easing:'cubic-bezier(.2,.7,.2,1)',fill:'backwards'});
+        ],timing);
         element.classList.remove('unitize-reveal-pending');
+        // A linha das etapas entra junto com o texto (motion-scenes.js).
+        element.dispatchEvent(new CustomEvent('unitize:reveal',{bubbles:true,detail:{animation,distance,timing}}));
         element.classList.add('unitize-reveal-running');active.set(element,animation);
         const clear=()=>{element.classList.remove('unitize-reveal-running');active.delete(element);};
         animation.onfinish=clear;animation.oncancel=clear;

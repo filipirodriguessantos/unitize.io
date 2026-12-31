@@ -442,7 +442,7 @@ body{overflow-x:clip}
   .platform-feature[data-feature="evolution"].has-scene > ol{grid-column:1 / -1;grid-row:3}
 }
 @media(max-width:600px){.platform-feature[data-feature="evolution"] > .motion-scene{margin-block-start:18px}}
-.steps.has-scene{position:relative}
+.steps.has-scene{position:relative}.steps li>span{flex:none;white-space:nowrap}
 .motion-journey{position:absolute;inset-block-start:0;inset-inline-start:-19px;width:20px}
 @media(min-width:1000px){.motion-journey{inset-inline-start:-25px}}
 .motion-journey svg{width:20px}
